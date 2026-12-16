@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>ロックの用語一覧 | 轟音日誌</title>
+<meta name="description" content="ロックにまつわる用語を、英語表記と解説つきでまとめた特集ページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Anton&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#2a0e02;
+    --bg-mid:#5c2005;
+    --panel:#4a1c06;
+    --panel-line:#7a3410;
+    --red:#d62828;
+    --red-dark:#7a1414;
+    --paper:#f5e6c8;
+    --paper-dim:#d9a86a;
+    --ember:#ff7a1a;
+    --ember-light:#ffcf7a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 80% 45% at 50% 100%, rgba(255,122,26,0.4) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 35% at 15% 100%, rgba(255,90,10,0.28) 0%, transparent 58%),
+      radial-gradient(ellipse 55% 35% at 85% 100%, rgba(255,90,10,0.28) 0%, transparent 58%),
+      linear-gradient(to top, var(--bg-mid) 0%, var(--black) 60%);
+    background-attachment:fixed;
+    color:var(--paper);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--red);color:var(--black);}
+
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:999;
+    opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* 炎エフェクト */
+  .flame-layer{
+    position:fixed;left:0;right:0;bottom:0;
+    height:220px;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+    filter:blur(3px);
+    mix-blend-mode:screen;
+  }
+  .flame{
+    position:absolute;bottom:-60px;
+    border-radius:50% 50% 45% 45% / 60% 60% 40% 40%;
+    background:radial-gradient(ellipse at 50% 75%, var(--ember-light) 0%, var(--ember) 40%, var(--red) 68%, transparent 80%);
+    opacity:0.6;
+    animation:flicker ease-in-out infinite;
+  }
+  @keyframes flicker{
+    0%,100%{transform:scaleY(1) scaleX(1) translateY(0) rotate(0deg);opacity:0.5;}
+    25%{transform:scaleY(1.18) scaleX(0.88) translateY(-14px) rotate(-3deg);opacity:0.7;}
+    50%{transform:scaleY(0.88) scaleX(1.12) translateY(6px) rotate(2deg);opacity:0.42;}
+    75%{transform:scaleY(1.12) scaleX(0.92) translateY(-8px) rotate(-2deg);opacity:0.62;}
+  }
+  #emberLayer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .ember-particle{
+    position:absolute;bottom:0;
+    border-radius:50%;
+    background:var(--ember-light);
+    box-shadow:0 0 6px 2px var(--ember);
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translate(0,0);opacity:0.9;}
+    85%{opacity:0.55;}
+    100%{transform:translate(var(--drift,0px), -100vh);opacity:0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .flame, .ember-particle, .rec-dot{animation:none;}
+  }
+
+  .rec-indicator{
+    position:fixed;top:18px;right:20px;z-index:1000;
+    display:flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;letter-spacing:0.15em;
+    color:var(--paper-dim);
+    mix-blend-mode:difference;
+  }
+  .rec-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--red);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(214,40,40,0.5);}
+    50%{opacity:0.4;box-shadow:0 0 0 6px rgba(214,40,40,0);}
+  }
+
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(42,14,2,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--panel-line);
+  }
+  .nav-wrap{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+  }
+  .site-mark{
+    font-family:'Shippori Antique B1', sans-serif;
+    font-size:1.15rem;letter-spacing:0.05em;
+  }
+  .site-mark span{color:var(--red);}
+  nav ul{
+    display:flex;gap:22px;list-style:none;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;letter-spacing:0.08em;
+  }
+  nav a{
+    position:relative;padding-bottom:4px;
+    color:var(--paper-dim);transition:color 0.25s;
+  }
+  nav a:hover, nav a.active{color:var(--paper);}
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:0;
+    width:0;height:1px;background:var(--red);
+    transition:width 0.25s;
+  }
+  nav a:hover::after{width:100%;}
+  nav a.active::after{width:100%;}
+
+  .page-hero{
+    position:relative;z-index:1;
+    max-width:1100px;margin:0 auto;
+    padding:80px 24px 40px;
+    border-bottom:1px solid var(--panel-line);
+  }
+  .page-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;letter-spacing:0.3em;
+    color:var(--red);margin-bottom:14px;
+  }
+  h1.page-title{
+    font-family:'Shippori Antique B1', sans-serif;
+    font-size:clamp(2.2rem, 7vw, 4rem);
+    letter-spacing:0.02em;
+    text-shadow:2px 2px 0 var(--red-dark);
+  }
+  .page-sub{
+    font-family:'Anton', sans-serif;
+    font-size:0.85rem;letter-spacing:0.3em;
+    color:var(--paper-dim);margin-top:14px;
+  }
+
+  main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:60px 24px 120px;}
+
+  .gloss-section{margin-bottom:56px;}
+  .gloss-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;letter-spacing:0.25em;
+    color:var(--red);
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:8px;
+  }
+  .gloss-label::after{
+    content:"";flex:1;height:1px;background:var(--panel-line);
+  }
+  .gloss-head,
+  .gloss-row{
+    display:grid;
+    grid-template-columns:200px 220px 1fr;
+    gap:24px;
+    padding:18px 8px;
+    border-bottom:1px solid var(--panel-line);
+  }
+  .gloss-head{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.65rem;letter-spacing:0.2em;
+    color:var(--paper-dim);
+    padding-top:6px;padding-bottom:10px;
+  }
+  .gloss-row{
+    transition:background 0.25s, padding-left 0.25s;
+  }
+  .gloss-row:hover{
+    background:var(--panel);
+    padding-left:18px;
+  }
+  .g-term{
+    font-family:'Shippori Antique B1', sans-serif;
+    font-size:1.15rem;
+    letter-spacing:0.01em;
+  }
+  .g-en{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.8rem;
+    color:var(--ember-light);
+    align-self:center;
+  }
+  .g-desc{
+    font-size:0.9rem;
+    color:var(--paper);
+  }
+
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;letter-spacing:0.08em;
+    color:var(--paper-dim);
+    margin-top:56px;
+    padding-bottom:2px;
+    border-bottom:1px solid var(--panel-line);
+    transition:color 0.25s, border-color 0.25s;
+  }
+  .back-link:hover{color:var(--ember-light);border-color:var(--ember-light);}
+
+  footer{
+    position:relative;z-index:1;
+    border-top:1px solid var(--panel-line);
+    padding:48px 24px 32px;
+    background:var(--black);
+  }
+  .footer-inner{
+    max-width:1100px;margin:0 auto;
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .ai-notice{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem;letter-spacing:0.03em;
+    color:var(--paper-dim);line-height:1.7;
+    border-left:2px solid var(--red);
+    padding-left:14px;
+  }
+  .copyright{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem;color:var(--paper-dim);opacity:0.6;
+  }
+
+  @media (max-width:760px){
+    .gloss-head{display:none;}
+    .gloss-row{
+      grid-template-columns:1fr;
+      gap:2px;
+      padding:16px 4px;
+    }
+    .g-en{align-self:auto;margin-bottom:6px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="flame-layer" id="flameLayer"></div>
+<div id="emberLayer"></div>
+
+<div class="rec-indicator"><span class="rec-dot"></span>REC</div>
+
+<header>
+  <div class="nav-wrap">
+    <div class="site-mark">轟音<span>日誌</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="blog.html">DIARY</a></li>
+        <li><a href="gallery.html" class="active">GALLERY</a></li>
+        <li><a href="playlist.html">PLAYLIST</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <p class="page-eyebrow">SPECIAL</p>
+  <h1 class="page-title">ロックの用語一覧</h1>
+  <p class="page-sub">ROCK GLOSSARY</p>
+</div>
+
+<main>
+  <!-- 解説は一般的な定義をもとに書いています。気になるところは自由に書き換えてください。 -->
+  <section class="gloss-section">
+    <p class="gloss-label">SOUND — 音とギア</p>
+    <div class="gloss-head"><span>用語</span><span>英語</span><span>解説</span></div>
+    <div class="gloss-row"><div class="g-term">ディストーション</div><div class="g-en">Distortion</div><div class="g-desc">アンプやエフェクターで信号を大きく歪ませ、荒々しく太い音にすること。ロックのギターサウンドの代名詞。</div></div>
+    <div class="gloss-row"><div class="g-term">オーバードライブ</div><div class="g-en">Overdrive</div><div class="g-desc">ディストーションより穏やかな歪み。真空管アンプの音量を上げたときのような、ほどよく粘る音色。</div></div>
+    <div class="gloss-row"><div class="g-term">ファズ</div><div class="g-en">Fuzz</div><div class="g-desc">音が潰れて毛羽立つような、強烈で荒い歪み。1960年代のロックで広まった。</div></div>
+    <div class="gloss-row"><div class="g-term">ワウペダル</div><div class="g-en">Wah-wah pedal</div><div class="g-desc">足でペダルを踏み込み、音色を「ワウワウ」と変化させるエフェクター。</div></div>
+    <div class="gloss-row"><div class="g-term">フィードバック</div><div class="g-en">Feedback</div><div class="g-desc">スピーカーから出た音をギターが拾い、増幅されて鳴り続ける現象。ノイズとして演奏に取り入れられる。</div></div>
+    <div class="gloss-row"><div class="g-term">エフェクター</div><div class="g-en">Effects pedal</div><div class="g-desc">音に歪み・残響・揺らぎなどの効果を加える機材。足元に並べて使うことが多い。</div></div>
+    <div class="gloss-row"><div class="g-term">アンプ</div><div class="g-en">Amplifier</div><div class="g-desc">楽器の信号を増幅してスピーカーから鳴らす機材。ロックでは音作りの重要な一部。</div></div>
+    <div class="gloss-row"><div class="g-term">ピックアップ</div><div class="g-en">Pickup</div><div class="g-desc">弦の振動を電気信号に変えるエレキギターの部品。種類によって音の傾向が変わる。</div></div>
+  </section>
+  <section class="gloss-section">
+    <p class="gloss-label">PLAY — 演奏</p>
+    <div class="gloss-head"><span>用語</span><span>英語</span><span>解説</span></div>
+    <div class="gloss-row"><div class="g-term">リフ</div><div class="g-en">Riff</div><div class="g-desc">曲の中で繰り返される短くて印象的なフレーズ。曲の顔になることが多い。</div></div>
+    <div class="gloss-row"><div class="g-term">パワーコード</div><div class="g-en">Power chord</div><div class="g-desc">根音と5度（とオクターブ上）だけで作るシンプルな和音。歪ませても濁りにくく、ロックの基本。</div></div>
+    <div class="gloss-row"><div class="g-term">ギターソロ</div><div class="g-en">Guitar solo</div><div class="g-desc">曲の途中でギターが主役になる間奏部分。速弾きやメロディの聴かせどころ。</div></div>
+    <div class="gloss-row"><div class="g-term">チョーキング</div><div class="g-en">Bending</div><div class="g-desc">弦を指で押し上げて音程を滑らかに上げる奏法。英語では string bending とも呼ぶ。</div></div>
+    <div class="gloss-row"><div class="g-term">ハンマリング・オン／プリング・オフ</div><div class="g-en">Hammer-on / Pull-off</div><div class="g-desc">ピッキングせず、指で弦を叩いて音を出す（ハンマリング・オン）、弾き離して音を出す（プリング・オフ）奏法。</div></div>
+    <div class="gloss-row"><div class="g-term">タッピング</div><div class="g-en">Tapping</div><div class="g-desc">指板を指で直接叩いて音を出す奏法。日本ではライトハンド奏法とも呼ばれる。</div></div>
+    <div class="gloss-row"><div class="g-term">パームミュート</div><div class="g-en">Palm muting</div><div class="g-desc">手のひらの側面を弦のブリッジ付近に軽く当て、音を詰まらせて切れのよい音にする奏法。</div></div>
+    <div class="gloss-row"><div class="g-term">トレモロアーム</div><div class="g-en">Tremolo arm / Whammy bar</div><div class="g-desc">ギターのブリッジについたレバーで、弦の張力を変えて音程を揺らす仕組み。</div></div>
+    <div class="gloss-row"><div class="g-term">ツーバス</div><div class="g-en">Double bass drum</div><div class="g-desc">バスドラムを2つ、または2連ペダルで踏む奏法。重く速いビートに使われる。</div></div>
+    <div class="gloss-row"><div class="g-term">ブラストビート</div><div class="g-en">Blast beat</div><div class="g-desc">スネアとバスドラムを超高速で連打するビート。主にエクストリーム・メタルで使われる。</div></div>
+    <div class="gloss-row"><div class="g-term">フィルイン</div><div class="g-en">Drum fill</div><div class="g-desc">ドラムが曲の切り替わり目などに入れる短いフレーズ。展開を盛り上げる。</div></div>
+    <div class="gloss-row"><div class="g-term">スラップ</div><div class="g-en">Slap bass</div><div class="g-desc">ベースの弦を親指で叩き、人差し指などで弾いて、パキパキした音を出す奏法。</div></div>
+  </section>
+  <section class="gloss-section">
+    <p class="gloss-label">SONG — 曲の構成</p>
+    <div class="gloss-head"><span>用語</span><span>英語</span><span>解説</span></div>
+    <div class="gloss-row"><div class="g-term">Aメロ</div><div class="g-en">Verse</div><div class="g-desc">曲の導入となる、物語を語るような部分。歌詞が変わりながら繰り返される。</div></div>
+    <div class="gloss-row"><div class="g-term">サビ</div><div class="g-en">Chorus</div><div class="g-desc">曲の中で最も盛り上がる、印象的な部分。英語の chorus は日本語の「コーラス（合唱）」とは意味が異なる。</div></div>
+    <div class="gloss-row"><div class="g-term">ブリッジ</div><div class="g-en">Bridge</div><div class="g-desc">サビと別の展開を持つ部分。曲の流れに変化をつけ、最後のサビへつなぐ。日本ではCメロとも呼ばれる。</div></div>
+    <div class="gloss-row"><div class="g-term">コンセプトアルバム</div><div class="g-en">Concept album</div><div class="g-desc">全体を通して一つのテーマや物語を持たせたアルバム。</div></div>
+  </section>
+  <section class="gloss-section">
+    <p class="gloss-label">LIVE — ライブ</p>
+    <div class="gloss-head"><span>用語</span><span>英語</span><span>解説</span></div>
+    <div class="gloss-row"><div class="g-term">セットリスト</div><div class="g-en">Setlist</div><div class="g-desc">ライブで演奏する曲目とその順番。</div></div>
+    <div class="gloss-row"><div class="g-term">アンコール</div><div class="g-en">Encore</div><div class="g-desc">本編の終了後、観客の拍手や声に応えて行われる追加の演奏。</div></div>
+    <div class="gloss-row"><div class="g-term">アンプラグド</div><div class="g-en">Unplugged</div><div class="g-desc">電気的な増幅を抑え、アコースティック楽器中心で行う演奏。</div></div>
+    <div class="gloss-row"><div class="g-term">カバー</div><div class="g-en">Cover</div><div class="g-desc">他のアーティストの曲を自分たちで演奏すること。</div></div>
+    <div class="gloss-row"><div class="g-term">モッシュ</div><div class="g-en">Mosh / Mosh pit</div><div class="g-desc">ライブ会場で観客が激しくぶつかり合ったり押し合ったりして盛り上がること、またはその場所。</div></div>
+    <div class="gloss-row"><div class="g-term">ヘッドバンギング</div><div class="g-en">Headbanging</div><div class="g-desc">音に合わせて頭を激しく振ること。ハードロックやメタルのライブで定番。</div></div>
+    <div class="gloss-row"><div class="g-term">ステージダイブ</div><div class="g-en">Stage diving</div><div class="g-desc">ステージから観客の上へ飛び込むこと。危険を伴うため、禁止している会場も多い。</div></div>
+  </section>
+  <section class="gloss-section">
+    <p class="gloss-label">GENRE — ジャンル</p>
+    <div class="gloss-head"><span>用語</span><span>英語</span><span>解説</span></div>
+    <div class="gloss-row"><div class="g-term">ハードロック</div><div class="g-en">Hard rock</div><div class="g-desc">ブルースをもとに、音量と歪みを強めた重厚なロック。1960年代後半から広がった。</div></div>
+    <div class="gloss-row"><div class="g-term">ヘヴィメタル</div><div class="g-en">Heavy metal</div><div class="g-desc">重く歪んだギターと力強いリズムが特徴。1970年代前後に確立された。</div></div>
+    <div class="gloss-row"><div class="g-term">パンク</div><div class="g-en">Punk rock</div><div class="g-desc">速くて短くシンプルな曲と反骨精神が特徴。1970年代中頃に台頭した。</div></div>
+    <div class="gloss-row"><div class="g-term">グランジ</div><div class="g-en">Grunge</div><div class="g-desc">アメリカ・シアトルを中心に1980年代後半〜90年代前半に広まった、パンクとメタルの要素を持つロック。</div></div>
+    <div class="gloss-row"><div class="g-term">プログレッシブ・ロック</div><div class="g-en">Progressive rock</div><div class="g-desc">長い曲、変拍子、コンセプトの凝った構成などを取り入れた実験的なロック。</div></div>
+    <div class="gloss-row"><div class="g-term">ブリットポップ</div><div class="g-en">Britpop</div><div class="g-desc">1990年代中頃にイギリスで盛り上がった、メロディを重視したロックの潮流。</div></div>
+    <div class="gloss-row"><div class="g-term">シューゲイザー</div><div class="g-en">Shoegaze</div><div class="g-desc">轟音のギターとエフェクトが重なる、ぼんやりと浮遊した音像のロック。1980年代末〜90年代初頭のイギリス発祥。</div></div>
+  </section>
+
+  <a class="back-link" href="gallery.html">← ギャラリーに戻る</a>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p class="ai-notice">
+      当サイトに掲載されている文章・画像等のコンテンツを、AI（人工知能）の学習データとして無断で使用することを禁じます。<br>
+      This site prohibits the unauthorized use of its content (text, images) for AI training purposes.
+    </p>
+    <p class="copyright">© 2026 轟音日誌 — Azalea Creative Room</p>
+  </div>
+</footer>
+
+<script>
+  // 炎エフェクトを生成
+  const flameLayer = document.getElementById('flameLayer');
+  const flameCount = 14;
+  for(let i=0;i<flameCount;i++){
+    const f = document.createElement('div');
+    f.className = 'flame';
+    const w = 90 + Math.random()*90;
+    f.style.width = w+'px';
+    f.style.height = (w*1.5)+'px';
+    f.style.left = (i/(flameCount-1))*100 + '%';
+    f.style.marginLeft = (-w/2)+'px';
+    f.style.animationDuration = (1.8 + Math.random()*1.4).toFixed(2)+'s';
+    f.style.animationDelay = (Math.random()*1.5).toFixed(2)+'s';
+    flameLayer.appendChild(f);
+  }
+
+  // 火の粉を生成
+  const emberLayer = document.getElementById('emberLayer');
+  const emberCount = 26;
+  for(let i=0;i<emberCount;i++){
+    const e = document.createElement('div');
+    e.className = 'ember-particle';
+    const size = 2 + Math.random()*3;
+    e.style.width = size+'px';
+    e.style.height = size+'px';
+    e.style.left = Math.random()*100 + 'vw';
+    e.style.setProperty('--drift', (Math.random()*80-40)+'px');
+    e.style.animationDuration = (4 + Math.random()*5).toFixed(2)+'s';
+    e.style.animationDelay = (Math.random()*6).toFixed(2)+'s';
+    emberLayer.appendChild(e);
+  }
+</script>
+
+</body>
+</html>
