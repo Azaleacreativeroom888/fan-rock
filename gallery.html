@@ -165,10 +165,13 @@
 
   main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:60px 24px 120px;}
 
+  .special-links{
+    display:flex;flex-direction:column;gap:14px;
+    margin-bottom:48px;
+  }
   .special-link{
     display:flex;align-items:center;gap:24px;
     padding:28px 28px;
-    margin-bottom:48px;
     background:var(--panel);
     border:1px solid var(--panel-line);
     border-left:4px solid var(--red);
@@ -345,6 +348,7 @@
 </div>
 
 <main>
+  <div class="special-links">
   <a class="special-link" href="report1.html">
     <div class="special-body">
       <p class="special-tag">SPECIAL</p>
@@ -353,6 +357,16 @@
     </div>
     <span class="special-arrow">→</span>
   </a>
+
+    <a class="special-link" href="report2.html">
+      <div class="special-body">
+        <p class="special-tag">SPECIAL</p>
+        <p class="special-title">ロックの用語一覧</p>
+        <p class="special-desc">リフ、ディストーション、モッシュなど。用語・英語・解説をまとめました。</p>
+      </div>
+      <span class="special-arrow">→</span>
+    </a>
+  </div>
 
   <div class="filter-tabs">
     <button class="active" data-filter="all">ALL</button>
